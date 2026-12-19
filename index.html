@@ -3,11 +3,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Christmas Wonderland 🎄</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Wonderland 2026 🎄</title>
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  background:#071c16;
@@ -15,12 +16,17 @@ body{
  font-family:Arial,sans-serif;
  text-align:center;
 }
+
 header{
+ background:linear-gradient(120deg,#b51e32,#087143);
  padding:35px 15px;
- background:linear-gradient(120deg,#b51d32,#087143);
  border-bottom:3px solid gold;
 }
-header h1{font-size:clamp(30px,7vw,55px);margin:10px}
+
+header h1{
+ font-size:clamp(30px,6vw,55px);
+}
+
 nav{
  background:#103b2b;
  padding:15px;
@@ -28,6 +34,7 @@ nav{
  top:0;
  z-index:5;
 }
+
 nav a{
  color:white;
  text-decoration:none;
@@ -35,25 +42,39 @@ nav a{
  display:inline-block;
  font-weight:bold;
 }
+
 nav a:hover{color:gold}
+
 .hero{padding:45px 15px}
-.hero h2{color:gold;font-size:35px}
+
+.hero h2{
+ color:gold;
+ font-size:35px;
+}
+
 #countdown{
  color:#ffdc65;
- font-size:clamp(24px,5vw,38px);
+ font-size:clamp(23px,5vw,38px);
  font-weight:bold;
  margin:25px;
 }
-.container{max-width:900px;margin:auto;padding:15px}
+
+.container{
+ max-width:900px;
+ margin:auto;
+ padding:15px;
+}
+
 .card{
  background:#123e2c;
  border:1px solid gold;
  border-radius:18px;
  padding:25px;
  margin:22px 0;
- box-shadow:0 5px 20px #0005;
 }
+
 .card h2{color:#ffdc65}
+
 button{
  background:#c52638;
  color:white;
@@ -65,7 +86,12 @@ button{
  font-weight:bold;
  cursor:pointer;
 }
-button:hover{background:gold;color:#17251c}
+
+button:hover{
+ background:gold;
+ color:#17251c;
+}
+
 input,textarea{
  width:90%;
  max-width:450px;
@@ -75,10 +101,34 @@ input,textarea{
  margin:10px;
  font-size:16px;
 }
-.result{color:#ffdf73;font-size:19px;margin:20px;font-weight:bold}
-.quiz-option{display:block;width:90%;max-width:400px;margin:10px auto;background:#19573c}
-footer{padding:25px;background:#103b2b;color:gold}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:10}
+
+.result{
+ color:#ffdf73;
+ font-size:19px;
+ margin:20px;
+ font-weight:bold;
+}
+
+.quiz-option{
+ display:block;
+ width:90%;
+ max-width:400px;
+ margin:10px auto;
+ background:#19573c;
+}
+
+footer{
+ padding:25px;
+ background:#103b2b;
+ color:gold;
+}
+
+#snow{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:10;
+}
 </style>
 </head>
 
@@ -100,10 +150,13 @@ footer{padding:25px;background:#103b2b;color:gold}
 </nav>
 
 <section class="hero" id="home">
-<h2>🎅 MERRY CHRISTMAS 2026! 🎅</h2>
+<h2>🎅 MERRY CHRISTMAS! 🎅</h2>
 <p>Christmas magic is everywhere!</p>
+
 <div id="countdown">Loading countdown...</div>
+
 <p>🎁 Gifts, fun, snow and happiness! 🎁</p>
+
 <button onclick="toggleSnow()">❄️ Toggle Snow</button>
 <button onclick="bells()">🔔 Christmas Bells</button>
 </section>
@@ -111,14 +164,15 @@ footer{padding:25px;background:#103b2b;color:gold}
 <div class="container">
 
 <section class="card" id="gifts">
-<h2>🎁 Gift Generator</h2>
-<p>Find a random Christmas present idea!</p>
-<button onclick="gift()">Generate Gift</button>
+<h2>🎁 Christmas Gift Generator</h2>
+<p>Need a present idea? Let Santa help!</p>
+<button onclick="gift()">Generate Gift Idea</button>
 <div class="result" id="giftResult"></div>
 </section>
 
 <section class="card" id="santa">
-<h2>🎅 Santa's Message</h2>
+<h2>🎅 Santa's Message Generator</h2>
+<p>Enter your name to receive a message!</p>
 <input id="name" placeholder="Enter your name">
 <br>
 <button onclick="santa()">Get Santa's Message</button>
@@ -126,7 +180,7 @@ footer{padding:25px;background:#103b2b;color:gold}
 </section>
 
 <section class="card" id="secret">
-<h2>🎄 Secret Santa</h2>
+<h2>🎄 Secret Santa Picker</h2>
 <p>Enter names separated by commas.</p>
 <textarea id="names" rows="3" placeholder="Alex, Sam, Jamie, Taylor"></textarea>
 <br>
@@ -145,7 +199,7 @@ footer{padding:25px;background:#103b2b;color:gold}
 <section class="card">
 <h2>⭐ Christmas Wishes ⭐</h2>
 <p>Wishing everyone a magical Christmas filled with happiness!</p>
-<div style="font-size:50px">🎄🎅🎁❄️⭐</div>
+<div style="font-size:50px">🎄 🎅 🎁 ❄️ ⭐</div>
 <h2>MERRY CHRISTMAS!</h2>
 </section>
 
@@ -158,31 +212,35 @@ footer{padding:25px;background:#103b2b;color:gold}
 
 <script>
 
-// COUNTDOWN
-function updateCountdown(){
- const target=new Date("2026-12-25T00:00:00").getTime();
- const now=Date.now();
- const distance=target-now;
+// AUTOMATIC CHRISTMAS COUNTDOWN
 
- if(distance<=0){
-  document.getElementById("countdown").innerHTML="🎄 MERRY CHRISTMAS! 🎄";
-  return;
+function updateCountdown(){
+
+ const now = new Date();
+ const christmas = new Date(now.getFullYear(), 11, 25);
+
+ if(now >= christmas){
+  christmas.setFullYear(christmas.getFullYear() + 1);
  }
 
- const days=Math.floor(distance/86400000);
- const hours=Math.floor((distance%86400000)/3600000);
- const mins=Math.floor((distance%3600000)/60000);
- const secs=Math.floor((distance%60000)/1000);
+ const distance = christmas - now;
 
- document.getElementById("countdown").innerHTML=
- `${days} Days ${hours} Hours<br>${mins} Minutes ${secs} Seconds`;
+ const days = Math.floor(distance / 86400000);
+ const hours = Math.floor((distance % 86400000) / 3600000);
+ const minutes = Math.floor((distance % 3600000) / 60000);
+ const seconds = Math.floor((distance % 60000) / 1000);
+
+ document.getElementById("countdown").innerHTML =
+ `${days} Days ${hours} Hours<br>
+ ${minutes} Minutes ${seconds} Seconds`;
 }
 
 updateCountdown();
-setInterval(updateCountdown,1000);
+setInterval(updateCountdown, 1000);
 
 
-// GIFTS
+// GIFT GENERATOR
+
 const presents=[
  "🎮 Gaming controller",
  "🎧 Wireless headphones",
@@ -199,16 +257,20 @@ const presents=[
 ];
 
 function gift(){
- document.getElementById("giftResult").innerHTML=
+ document.getElementById("giftResult").innerHTML =
  presents[Math.floor(Math.random()*presents.length)];
 }
 
 
-// SANTA
+// SANTA MESSAGE
+
 function santa(){
  const name=document.getElementById("name").value.trim();
 
- if(!name){alert("Enter your name!");return;}
+ if(!name){
+  alert("Enter your name!");
+  return;
+ }
 
  const messages=[
  "Have an amazing Christmas!",
@@ -220,26 +282,31 @@ function santa(){
 
  const message=messages[Math.floor(Math.random()*messages.length)];
 
- document.getElementById("santaResult").innerHTML=
+ document.getElementById("santaResult").innerHTML =
  "🎅 Ho Ho Ho, "+safe(name)+"!<br>"+message;
 }
 
 
 // SECRET SANTA
+
 function secretSanta(){
  const names=document.getElementById("names").value
  .split(",").map(n=>n.trim()).filter(n=>n);
 
- if(names.length<2){alert("Enter at least 2 names!");return;}
+ if(names.length<2){
+  alert("Enter at least two names!");
+  return;
+ }
 
  const selected=names[Math.floor(Math.random()*names.length)];
 
- document.getElementById("secretResult").innerHTML=
+ document.getElementById("secretResult").innerHTML =
  "🎁 Selected person: "+safe(selected);
 }
 
 
-// QUIZ
+// CHRISTMAS QUIZ
+
 const questions=[
  {q:"When is Christmas Day?",a:["25 December","1 January","31 October"],c:0},
  {q:"What colour is Rudolph's nose?",a:["Blue","Red","Green"],c:1},
@@ -248,10 +315,12 @@ const questions=[
  {q:"Which animals pull Santa's sleigh?",a:["Horses","Reindeer","Penguins"],c:1},
  {q:"What do people hang by the fireplace?",a:["Stockings","Shoes","Hats"],c:0},
  {q:"Which plant is associated with Christmas kissing?",a:["Rose","Mistletoe","Tulip"],c:1},
- {q:"What is traditionally found inside a Christmas cracker?",a:["A toy","A sandwich","A shoe"],c:0}
+ {q:"What is inside a Christmas cracker?",a:["A toy","A sandwich","A shoe"],c:0}
 ];
 
-let current=0,score=0,playing=false;
+let current=0;
+let score=0;
+let playing=false;
 
 function startQuiz(){
  current=0;
@@ -261,18 +330,24 @@ function startQuiz(){
 }
 
 function showQuestion(){
+
  if(current>=questions.length){
-  document.getElementById("question").innerHTML="🎄 Quiz finished!";
+
+  document.getElementById("question").innerHTML="🎄 Quiz completed!";
   document.getElementById("answers").innerHTML="";
   document.getElementById("quizResult").innerHTML=
-  "🏆 Score: "+score+"/"+questions.length+
+  "🏆 Your score: "+score+"/"+questions.length+
   (score===questions.length?" PERFECT SCORE!":" Well done!");
+
   playing=false;
   return;
  }
 
  const q=questions[current];
- document.getElementById("question").innerHTML=(current+1)+". "+q.q;
+
+ document.getElementById("question").innerHTML=
+ (current+1)+". "+q.q;
+
  document.getElementById("quizResult").innerHTML="";
 
  document.getElementById("answers").innerHTML=
@@ -283,19 +358,26 @@ function showQuestion(){
 
 function answer(choice){
  if(!playing)return;
+
  if(choice===questions[current].c)score++;
+
  current++;
  showQuestion();
 }
 
 
 // CHRISTMAS BELLS
+
 function bells(){
+
  const AC=window.AudioContext||window.webkitAudioContext;
+
  if(!AC)return;
 
  const audio=new AC();
+
  [523,659,784,659,587,698,880].forEach((f,i)=>{
+
   const oscillator=audio.createOscillator();
   const gain=audio.createGain();
 
@@ -304,24 +386,29 @@ function bells(){
   gain.connect(audio.destination);
 
   const start=audio.currentTime+i*.35;
+
   gain.gain.setValueAtTime(.12,start);
   gain.gain.exponentialRampToValueAtTime(.001,start+.3);
+
   oscillator.start(start);
   oscillator.stop(start+.3);
  });
 }
 
 
-// SNOW
+// FALLING SNOW
+
 const canvas=document.getElementById("snow");
 const ctx=canvas.getContext("2d");
+
 let snow=true;
 let flakes=[];
 
 function resize(){
- canvas.width=innerWidth;
- canvas.height=innerHeight;
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
 }
+
 window.addEventListener("resize",resize);
 resize();
 
@@ -335,14 +422,19 @@ for(let i=0;i<100;i++){
 }
 
 function animate(){
+
  ctx.clearRect(0,0,canvas.width,canvas.height);
 
  if(snow){
+
   ctx.fillStyle="white";
+
   flakes.forEach(f=>{
+
    ctx.beginPath();
    ctx.arc(f.x,f.y,f.size,0,Math.PI*2);
    ctx.fill();
+
    f.y+=f.speed;
    f.x+=Math.sin(f.y/30)*.5;
 
@@ -352,21 +444,31 @@ function animate(){
    }
   });
  }
+
  requestAnimationFrame(animate);
 }
+
 animate();
 
-function toggleSnow(){snow=!snow;}
+function toggleSnow(){
+ snow=!snow;
+}
 
 
-// SAFE TEXT
+// SAFE USER INPUT
+
 function safe(text){
  return text.replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  })[c]);
 }
 
 </script>
+
 </body>
 </html>
+
