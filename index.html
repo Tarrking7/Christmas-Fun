@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Wonderland 2026 🎄</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #071c16;
+  color: white;
+  text-align: center;
+}
+
+header {
+  padding: 25px 15px;
+  background: linear-gradient(135deg,#a71928,#075b36);
+  border-bottom: 3px solid gold;
+}
+
+header h1 {
+  font-size: clamp(30px,6vw,55px);
+  margin: 10px;
+  text-shadow: 2px 3px 8px black;
+}
+
+nav {
+  background: #103c2b;
+  padding: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 8px;
+  font-weight: bold;
+  display: inline-block;
+}
+
+nav a:hover {
+  color: gold;
+}
+
+.hero {
+  padding: 55px 15px;
+  background: linear-gradient(#102f25,#071c16);
+}
+
+.hero h2 {
+  font-size: 36px;
+  color: gold;
+}
+
+#countdown {
+  font-size: clamp(22px,5vw,38px);
+  font-weight: bold;
+  color: #ffdc65;
+  margin: 25px;
+}
+
+.container {
+  max-width: 950px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: #123d2d;
+  border: 1px solid #d7b34b;
+  border-radius: 16px;
+  padding: 25px;
+  margin: 22px 0;
+  box-shadow: 0 5px 20px #0005;
+}
+
+.card h2 {
+  color: #ffdc65;
+}
+
+button {
+  background: #bd2636;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px;
+}
+
+button:hover {
+  background: #e0a52d;
+  color: #14251b;
+  transform: scale(1.04);
+}
+
+input, textarea {
+  width: 90%;
+  max-width: 450px;
+  padding: 13px;
+  margin: 10px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+footer {
+  padding: 25px;
+  background: #103c2b;
+  margin-top: 30px;
+  color: gold;
+}
+
+.quiz-option {
+  display: block;
+  width: 90%;
+  max-width: 400px;
+  margin: 10px auto;
+  background: #19573c;
+}
+
+#message, #giftResult, #quizResult {
+  color: #ffdc65;
+  font-size: 19px;
+  font-weight: bold;
+  margin: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="snow"></canvas>
+
+<header>
+  <h1>🎄 CHRISTMAS WONDERLAND 🎄</h1>
+  <p>✨ Welcome to the magic of Christmas 2026! ✨</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#gifts">Gift Ideas</a>
+  <a href="#santa">Santa</a>
+  <a href="#secret">Secret Santa</a>
+  <a href="#quiz">Christmas Quiz</a>
+</nav>
+
+<section class="hero" id="home">
+  <h2>🎅 Merry Christmas! 🎅</h2>
+  <p>The most wonderful time of the year is here!</p>
+  <div id="countdown">Loading countdown...</div>
+  <p>🎁 Make memories. Spread happiness. Enjoy Christmas! 🎁</p>
+  <button onclick="snowToggle()">❄️ Toggle Snow</button>
+  <button onclick="bells()">🔔 Play Christmas Bells</button>
+</section>
+
+<div class="container">
+
+<section class="card" id="gifts">
+  <h2>🎁 Christmas Gift Ideas</h2>
+  <p>Need inspiration? Click below!</p>
+  <button onclick="giftIdeas()">Find a Gift Idea</button>
+  <div id="giftResult"></div>
+</section>
+
+<section class="card" id="santa">
+  <h2>🎅 Santa's Message Generator</h2>
+  <p>Enter your name to receive a message from Santa!</p>
+  <input id="santaName" placeholder="Enter your name">
+  <br>
+  <button onclick="santaMessage()">Get Santa's Message</button>
+  <div id="message"></div>
+</section>
+
+<section class="card" id="secret">
+  <h2>🎄 Secret Santa Picker</h2>
+  <p>Enter names separated by commas.</p>
+  <textarea id="names" rows="3" placeholder="Example: Alex, Sam, Jamie, Taylor"></textarea>
+  <br>
+  <button onclick="pickName()">Pick a Random Name</button>
+  <div id="secretResult"></div>
+</section>
+
+<section class="card" id="quiz">
+  <h2>🧠 Christmas Quiz</h2>
+  <p id="question">Ready to test your Christmas knowledge?</p>
+  <div id="answers"></div>
+  <div id="quizResult"></div>
+  <button onclick="startQuiz()">Start / Restart Quiz</button>
+</section>
+
+<section class="card">
+  <h2>✨ Christmas Wishes</h2>
+  <p>May your Christmas be full of happiness, laughter and amazing memories!</p>
+  <p style="font-size:45px">🎄 🎅 🎁 ❄️ ⭐</p>
+  <h2>MERRY CHRISTMAS 2026!</h2>
+</section>
+
+</div>
+
+<footer>
+  <p>🎄 Christmas Wonderland 2026 🎄</p>
+  <p>Made with ❤️ and Christmas magic!</p>
+</footer>
+
+<script>
+
+// CHRISTMAS COUNTDOWN
+
+function updateCountdown() {
+  const target = new Date("December 25, 2026 00:00:00").getTime();
+  const now = Date.now();
+  const distance = target - now;
+
+  if (distance <= 0) {
+    document.getElementById("countdown").innerHTML =
+      "🎄 MERRY CHRISTMAS! 🎄";
+    return;
+  }
+
+  const days = Math.floor(distance / 86400000);
+  const hours = Math.floor((distance % 86400000) / 3600000);
+  const minutes = Math.floor((distance % 3600000) / 60000);
+  const seconds = Math.floor((distance % 60000) / 1000);
+
+  document.getElementById("countdown").innerHTML =
+    days + " Days " + hours + " Hours<br>" +
+    minutes + " Minutes " + seconds + " Seconds";
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
+// GIFT IDEAS
+
+const gifts = [
+  "🎧 Wireless headphones",
+  "🎮 A new gaming controller",
+  "⚽ A football",
+  "🏏 Cricket equipment",
+  "🎨 An art set",
+  "📚 A book collection",
+  "🎁 A personalised gift",
+  "🧩 A board game",
+  "⌚ A watch",
+  "🍫 A chocolate hamper",
+  "🎟️ Tickets to an event",
+  "🎲 A fun party game"
+];
+
+function giftIdeas() {
+  const gift = gifts[Math.floor(Math.random() * gifts.length)];
+  document.getElementById("giftResult").innerHTML =
+    "Your gift idea is:<br>" + gift;
+}
+
+
+// SANTA MESSAGE
+
+function santaMessage() {
+  const name = document.getElementById("santaName").value.trim();
+
+  if (!name) {
+    alert("Please enter your name!");
+    return;
+  }
+
+  const messages = [
+    "Ho Ho Ho! Have an amazing Christmas!",
+    "Keep spreading kindness and happiness!",
+    "Santa hopes you have a magical Christmas!",
+    "Wishing you lots of presents and fun!",
+    "You deserve a wonderful Christmas!"
+  ];
+
+  const random = messages[Math.floor(Math.random() * messages.length)];
+
+  document.getElementById("message").innerHTML =
+    "🎅 Ho Ho Ho, " + escapeHTML(name) + "!<br>" + random;
+}
+
+
+// SECRET SANTA PICKER
+
+function pickName() {
+  const names = document.getElementById("names").value
+    .split(",")
+    .map(n => n.trim())
+    .filter(n => n.length > 0);
+
+  if (names.length < 2) {
+    alert("Enter at least two names!");
+    return;
+  }
+
+  const name = names[Math.floor(Math.random() * names.length)];
+
+  document.getElementById("secretResult").innerHTML =
+    "🎁 Your randomly selected person is: <br><br> " +
+    escapeHTML(name);
+}
+
+
+// CHRISTMAS QUIZ
+
+const questions = [
+  {
+    q: "When is Christmas Day?",
+    a: ["25 December", "1 January", "31 October"],
+    c: 0
+  },
+  {
+    q: "What colour is Rudolph's nose?",
+    a: ["Blue", "Red", "Green"],
+    c: 1
+  },
+  {
+    q: "Where does Santa traditionally live?",
+    a: ["London", "The North Pole", "Paris"],
+    c: 1
+  },
+  {
+    q: "What do people traditionally put on top of a Christmas tree?",
+    a: ["A star", "A football", "A hat"],
+    c: 0
+  },
+  {
+    q: "Which animal pulls Santa's sleigh?",
+    a: ["Horses", "Reindeer", "Penguins"],
+    c: 1
+  },
+  {
+    q: "What do people traditionally hang by the fireplace?",
+    a: ["Socks", "Shoes", "Hats"],
+    c: 0
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let quizStarted = false;
+
+function startQuiz() {
+  currentQuestion = 0;
+  score = 0;
+  quizStarted = true;
+  showQuestion();
+}
+
+function showQuestion() {
+  if (currentQuestion >= questions.length) {
+    document.getElementById("question").innerHTML =
+      "🎄 Quiz completed!";
+
+    document.getElementById("answers").innerHTML = "";
+
+    document.getElementById("quizResult").innerHTML =
+      "You scored " + score + " out of " + questions.length +
+      "! " + (score === questions.length ?
+      "Perfect score! 🏆" : "Well done! 🎅");
+
+    quizStarted = false;
+    return;
+  }
+
+  const q = questions[currentQuestion];
+
+  document.getElementById("question").innerHTML =
+    (currentQuestion + 1) + ". " + q.q;
+
+  document.getElementById("quizResult").innerHTML = "";
+
+  document.getElementById("answers").innerHTML =
+    q.a.map((answer, i) =>
+      '<button class="quiz-option" onclick="checkAnswer(' +
+      i + ')">' + answer + '</button>'
+    ).join("");
+}
+
+function checkAnswer(choice) {
+  if (!quizStarted) return;
+
+  if (choice === questions[currentQuestion].c) {
+    score++;
+  }
+
+  currentQuestion++;
+  showQuestion();
+}
+
+
+// CHRISTMAS BELLS
+
+function bells() {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContext) {
+    alert("Audio is not supported on this browser.");
+    return;
+  }
+
+  const audio = new AudioContext();
+
+  const notes = [523, 659, 784, 659, 587, 698, 880];
+
+  notes.forEach((frequency, index) => {
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+
+    oscillator.frequency.value = frequency;
+    oscillator.type = "sine";
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+
+    const start = audio.currentTime + index * 0.35;
+
+    gain.gain.setValueAtTime(0.12, start);
+    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.3);
+
+    oscillator.start(start);
+    oscillator.stop(start + 0.3);
+  });
+}
+
+
+// SNOW ANIMATION
+
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+
+let snowEnabled = true;
+let flakes = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+for (let i = 0; i < 100; i++) {
+  flakes.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    size: Math.random() * 4 + 1,
+    speed: Math.random() * 2 + 0.5
+  });
+}
+
+function animateSnow() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  if (snowEnabled) {
+    ctx.fillStyle = "white";
+
+    flakes.forEach(flake => {
+      ctx.beginPath();
+      ctx.arc(flake.x, flake.y, flake.size, 0, Math.PI * 2);
+      ctx.fill();
+
+      flake.y += flake.speed;
+      flake.x += Math.sin(flake.y / 30) * 0.5;
+
+      if (flake.y > canvas.height) {
+        flake.y = -10;
+        flake.x = Math.random() * canvas.width;
+      }
+    });
+  }
+
+  requestAnimationFrame(animateSnow);
+}
+
+animateSnow();
+
+function snowToggle() {
+  snowEnabled = !snowEnabled;
+}
+
+
+// SAFE DISPLAY OF USER INPUT
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+</script>
+
+</body>
+</html>
